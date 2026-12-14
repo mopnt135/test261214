@@ -104,6 +104,7 @@ function CookingGuide() {
           <h3 id="safety-title">
             <ShieldAlert size={18} aria-hidden="true" /> 안전 안내
           </h3>
+          {product.safety.length === 0 && <p className="unregistered">정보 확인 필요</p>}
           <ul>
             {product.safety.map((s) => {
               const Icon = safetyIcon[s.kind]

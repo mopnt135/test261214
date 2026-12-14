@@ -18,6 +18,7 @@ EASY TABLE은 밀키트를 쉽게 찾고, 상품 정보를 이해하고, 요리 
 
 ```
 docs/sources.md        기획 자료 원본 목록
+openspec/               기능별 요구사항 명세 (project.md, specs/<기능>/spec.md)
 web/                   프론트엔드 (React 19, Vite, TypeScript)
   src/App.tsx          화면 주소(라우팅). HashRouter 사용
   src/pages/           화면 단위 컴포넌트
