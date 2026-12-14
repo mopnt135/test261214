@@ -9,7 +9,7 @@ export default function OrderComplete() {
   if (!lastOrder || !product) return <Navigate to="/" replace />
 
   return (
-    <div className="screen complete">
+    <div className="screen complete plain">
       <main className="content center">
         <div className="success-badge small" aria-hidden="true">
           <Check size={44} strokeWidth={3} />
@@ -21,7 +21,7 @@ export default function OrderComplete() {
           도착 전에 조리 가이드를 미리 볼 수 있어요.
         </p>
 
-        <dl className="card amounts summary">
+        <dl className="card amounts summary order-summary">
           <dt>주문 번호</dt>
           <dd>{lastOrder.orderNo}</dd>
           <dt>주문 상품</dt>
@@ -31,7 +31,7 @@ export default function OrderComplete() {
           <dt>배송지</dt>
           <dd>서울시 강남구 테헤란로 123</dd>
           <dt>결제 금액</dt>
-          <dd>{won(lastOrder.total)}</dd>
+          <dd className="accent">{won(lastOrder.total)}</dd>
         </dl>
       </main>
 
@@ -39,7 +39,7 @@ export default function OrderComplete() {
         <Link to={`/cook/${product.id}`} className="btn btn-primary">
           조리 가이드 미리보기
         </Link>
-        <Link to="/" className="btn btn-outline">
+        <Link to="/" className="btn btn-outline-primary">
           홈으로 가기
         </Link>
       </div>

@@ -1,41 +1,58 @@
 import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronLeft, Compass, Home, ShoppingCart, Star } from 'lucide-react'
+import { ChevronLeft, Clock, ClipboardList, Heart, Home, Search, ShoppingCart, Star, User } from 'lucide-react'
 import { discountRate, won, type Product } from '../data/products'
 import { useStore } from '../store'
 
 /** 상품 사진 대신 쓰는 자리. Figma의 'Image Placeholder'에 해당해요. */
 export function Thumb({ product, size = 'md', className = '' }: { product: Product; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
-    <div className={`thumb thumb-${size} ${className}`} style={{ background: product.tone }} aria-hidden="true">
+    <div className={`thumb thumb-${size} ${className}`} aria-hidden="true">
       <span>{product.emoji}</span>
     </div>
   )
 }
 
+const badgeClass: Record<string, string> = { '초보 OK': '', 인기: 'badge-hot', 신상: 'badge-new' }
+
 export function ProductCard({ product }: { product: Product }) {
   const rate = discountRate(product)
+  const { likes, toggleLike } = useStore()
+  const liked = likes.includes(product.id)
   return (
-    <Link to={`/product/${product.id}`} className="product-card" aria-label={`${product.name} 상세 보기`}>
-      <div className="product-card-img">
-        <Thumb product={product} />
-        {product.soldOut && <span className="badge badge-sold">품절</span>}
-        {!product.soldOut && product.difficulty === '쉬움' && <span className="badge">초보 추천</span>}
-      </div>
-      <p className="product-card-brand">{product.brand}</p>
-      <p className="product-card-name">{product.name}</p>
-      <p className="product-card-price">
-        {rate && <span className="discount">{rate}%</span>}
-        <strong>{won(product.price)}</strong>
-      </p>
-      {/* US-02: 가격, 인분, 조리 시간, 난이도를 한눈에 */}
-      <p className="product-card-meta">
-        {product.servings}인분 · {product.cookMinutes}분 · {product.difficulty}
-      </p>
-      <p className="product-card-rating">
-        <Star size={14} fill="currentColor" aria-hidden="true" /> {product.rating} ({product.reviewCount.toLocaleString('ko-KR')})
-      </p>
-    </Link>
+    <article className="product-card">
+      <Link to={`/product/${product.id}`} className="product-card-link" aria-label={`${product.name} 상세 보기`}>
+        <div className="product-card-img">
+          <Thumb product={product} />
+          {product.soldOut && <span className="badge badge-sold">품절</span>}
+          {!product.soldOut && product.badge && <span className={`badge ${badgeClass[product.badge]}`}>{product.badge}</span>}
+        </div>
+        <p className="product-card-brand">{product.brand}</p>
+        <p className="product-card-name">{product.name}</p>
+        {/* US-02: 가격, 인분, 조리 시간, 난이도를 한눈에 */}
+        <p className="product-card-meta">
+          <Clock size={14} aria-hidden="true" /> {product.cookMinutes}분 · {product.servings}인분 · {product.difficulty}
+        </p>
+        <p className="product-card-price">
+          {rate && <span className="discount">{rate}%</span>}
+          <strong>{won(product.price)}</strong>
+        </p>
+        <p className="product-card-rating">
+          <Star size={14} fill="currentColor" aria-hidden="true" /> {product.rating} ({product.reviewCount.toLocaleString('ko-KR')})
+        </p>
+      </Link>
+      <button
+        type="button"
+        className={`card-like ${liked ? 'liked' : ''}`}
+        aria-label={`${product.name} 찜하기`}
+        aria-pressed={liked}
+        onClick={() => toggleLike(product.id)}
+      >
+        <span>
+          <Heart size={18} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" />
+        </span>
+      </button>
+    </article>
   )
 }
 
@@ -43,7 +60,9 @@ export function TabBar() {
   const { pathname } = useLocation()
   const tabs = [
     { to: '/', label: '홈', icon: Home },
-    { to: '/explore', label: '탐색', icon: Compass },
+    { to: '/explore', label: '탐색', icon: Search },
+    { to: '/orders', label: '주문내역', icon: ClipboardList },
+    { to: '/my', label: '마이', icon: User },
   ]
   return (
     <nav className="tabbar" aria-label="주요 메뉴">
@@ -116,7 +135,7 @@ export function Toast() {
   if (!toast) return null
   return (
     <div className="toast" role="status">
-      {toast}
+      {toast.msg}
     </div>
   )
 }

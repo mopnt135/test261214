@@ -42,9 +42,10 @@ export interface Product {
   beginnerNote?: string
   categories: Category[]
   soldOut?: boolean
-  /** 화면 대신 보여줄 색 (이미지가 아직 없어서) */
-  tone: string
+  /** 사진 대신 보여줄 그림 (이미지가 아직 없어서) */
   emoji: string
+  /** 카드 왼쪽 위 표시. Figma 02 탐색 화면 기준 */
+  badge?: '초보 OK' | '인기' | '신상'
   description: string
   components: Ingredient[]
   /** 원재료. 비어 있으면 화면에 '미등록'으로 보여줘요. (US-03) */
@@ -60,7 +61,8 @@ export const products: Product[] = [
   {
     id: 'tomato-spaghetti',
     name: '토마토 스파게티',
-    brand: '이지키친',
+    brand: '파스타조아',
+    badge: '초보 OK',
     price: 5500,
     originalPrice: 6900,
     rating: 4.8,
@@ -71,7 +73,6 @@ export const products: Product[] = [
     tool: '냄비 1개',
     beginnerNote: '칼질 없이 OK · 재료 손질 완료',
     categories: ['western'],
-    tone: '#ffe1d2',
     emoji: '🍝',
     description: '면을 삶고 소스만 부으면 끝나는 1인분 토마토 스파게티예요. 재료가 모두 손질되어 있어 칼과 도마가 필요 없어요.',
     components: [
@@ -126,7 +127,8 @@ export const products: Product[] = [
   {
     id: 'mala-cream-tteokbokki',
     name: '마라 크림 떡볶이',
-    brand: '분식연구소',
+    brand: '떡볶이연구소',
+    badge: '신상',
     price: 7100,
     originalPrice: 8900,
     rating: 4.6,
@@ -138,7 +140,6 @@ export const products: Product[] = [
     beginnerNote: '칼질 없이 OK · 재료 손질 완료',
     categories: ['korean'],
     soldOut: true,
-    tone: '#ffd6d0',
     emoji: '🌶️',
     description: '마라의 얼얼함과 크림의 부드러움을 함께 즐기는 2인분 떡볶이예요.',
     components: [
@@ -184,7 +185,8 @@ export const products: Product[] = [
   {
     id: 'bulgogi-rice-bowl',
     name: '소불고기 덮밥',
-    brand: '한끼정식',
+    brand: '한끼든든',
+    badge: '인기',
     price: 7900,
     originalPrice: 8800,
     rating: 4.7,
@@ -195,7 +197,6 @@ export const products: Product[] = [
     tool: '프라이팬 1개',
     beginnerNote: '칼질 없이 OK · 재료 손질 완료',
     categories: ['korean'],
-    tone: '#f5e0c8',
     emoji: '🍚',
     description: '양념된 소불고기를 볶아 밥 위에 올리는 든든한 1인분 덮밥이에요.',
     components: [
@@ -244,6 +245,7 @@ export const products: Product[] = [
     id: 'gambas',
     name: '감바스 알 아히요',
     brand: '캠핑셰프',
+    badge: '인기',
     price: 9900,
     originalPrice: 11900,
     rating: 4.5,
@@ -254,7 +256,6 @@ export const products: Product[] = [
     tool: '팬 1개',
     beginnerNote: '칼질 없이 OK · 새우 손질 완료',
     categories: ['western', 'camping'],
-    tone: '#ffe9b8',
     emoji: '🦐',
     description: '캠핑장에서도 팬 하나로 만드는 2인분 감바스예요.',
     components: [
@@ -294,6 +295,7 @@ export const products: Product[] = [
     id: 'kimchi-stew',
     name: '돼지고기 김치찌개',
     brand: '한끼정식',
+    badge: '초보 OK',
     price: 6900,
     originalPrice: 7900,
     rating: 4.7,
@@ -304,7 +306,6 @@ export const products: Product[] = [
     tool: '냄비 1개',
     beginnerNote: '칼질 없이 OK · 재료 손질 완료',
     categories: ['korean'],
-    tone: '#ffd9c4',
     emoji: '🍲',
     description: '육수와 김치가 모두 들어 있어 물만 부으면 되는 2인분 김치찌개예요.',
     components: [
@@ -345,6 +346,7 @@ export const products: Product[] = [
     id: 'mushroom-risotto',
     name: '버섯 크림 리조또',
     brand: '이지키친',
+    badge: '신상',
     price: 6500,
     rating: 4.4,
     reviewCount: 287,
@@ -353,7 +355,6 @@ export const products: Product[] = [
     servings: 1,
     tool: '프라이팬 1개',
     categories: ['western'],
-    tone: '#efe6d8',
     emoji: '🍄',
     description: '부드러운 크림소스에 버섯을 듬뿍 넣은 1인분 리조또예요.',
     components: [

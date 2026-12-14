@@ -32,8 +32,11 @@ export default function CookingDone() {
           <i className="confetti c3" />
           <i className="confetti c4" />
         </div>
-        <h1>완성했어요!</h1>
-        <p className="muted">{product.name}을(를) 직접 만들었어요</p>
+        <h1>요리 완성!</h1>
+        <p className="muted">
+          {product.name}
+          {hasBatchim(product.name) ? '을' : '를'} <em className="accent">{minutes}분</em> 만에 완성했어요
+        </p>
 
         <ul className="stats">
           <li>
@@ -62,7 +65,7 @@ export default function CookingDone() {
           )}
           <span className="texts">
             <strong>완성 사진 남기기</strong>
-            <span>사진은 이 기기에서만 보여요</span>
+            <span>나만의 요리 기록으로 이 기기에만 저장돼요</span>
           </span>
           <input
             type="file"
@@ -94,7 +97,7 @@ export default function CookingDone() {
           disabled={rating === 0}
           onClick={() => showToast('리뷰 저장과 포인트는 다음 버전에서 만들어요')}
         >
-          {rating === 0 ? '별점을 먼저 골라 주세요' : '리뷰 남기고 500P 받기'}
+          리뷰 남기고 500P 받기
         </button>
         <Link to="/" className="btn btn-text">
           홈으로 가기
@@ -102,4 +105,10 @@ export default function CookingDone() {
       </div>
     </div>
   )
+}
+
+/** 마지막 글자에 받침이 있으면 '을', 없으면 '를'을 붙여요. */
+function hasBatchim(word: string) {
+  const code = word.charCodeAt(word.length - 1) - 0xac00
+  return code >= 0 && code <= 11171 && code % 28 !== 0
 }

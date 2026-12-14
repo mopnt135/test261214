@@ -13,7 +13,13 @@ function kstDate(): string {
   return parts.replaceAll('-', '')
 }
 
-export default function Checkout() {
+// 주소의 상품 id가 바뀌면 결제 수단, 오류 창 같은 상태를 새로 시작해요.
+export default function CheckoutRoute() {
+  const { id } = useParams()
+  return <Checkout key={id} />
+}
+
+function Checkout() {
   const { id } = useParams()
   const product = findProduct(id)
   const navigate = useNavigate()
@@ -42,7 +48,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="screen checkout">
+    <div className="screen checkout plain">
       <header className="top-bar centered">
         <BackButton />
         <h1>주문 · 결제</h1>
