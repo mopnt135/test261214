@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
 import {
   BatteryFull,
   Calendar,
@@ -11,7 +10,6 @@ import {
   MessageCircle,
   Music,
   Phone,
-  RotateCcw,
   Settings,
   Signal,
   StickyNote,
@@ -61,7 +59,6 @@ export default function PhoneDemo() {
   const [phase, setPhase] = useState<Phase>('home')
   const [launched, setLaunched] = useState(false)
   const [resume, setResume] = useState(false)
-  const [frameKey, setFrameKey] = useState(0)
   const [origin, setOrigin] = useState({ x: 50, y: 50 })
   const [clock, setClock] = useState(kstNow)
   const [notice, setNotice] = useState('')
@@ -116,44 +113,11 @@ export default function PhoneDemo() {
     later(() => setPhase('home'), CLOSE_MS)
   }
 
-  const restart = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-    Object.keys(localStorage)
-      .filter((k) => k.startsWith('easy-table:'))
-      .forEach((k) => localStorage.removeItem(k))
-    setLaunched(false)
-    setResume(false)
-    setFrameKey((k) => k + 1)
-    setPhase('home')
-  }
-
   const inApp = phase === 'app' || phase === 'closing'
   const style = { '--ox': `${origin.x}%`, '--oy': `${origin.y}%` } as CSSProperties
 
   return (
     <div className="pd-stage">
-      <aside className="pd-side">
-        <p className="pd-eyebrow">EASY TABLE 체험하기</p>
-        <h1>
-          휴대폰에서 직접
-          <br />
-          실행해 보세요
-        </h1>
-        <ol>
-          <li>바탕화면의 EASY TABLE 아이콘을 눌러요.</li>
-          <li>시작 화면이 지나면 앱이 열려요.</li>
-          <li>아래쪽 막대를 누르면 바탕화면으로 돌아가요.</li>
-        </ol>
-        <button type="button" className="btn btn-outline pd-restart" onClick={restart}>
-          <RotateCcw size={18} aria-hidden="true" /> 기록 지우고 처음부터
-        </button>
-        <Link to="/" className="btn btn-text">
-          체험 없이 바로 앱 열기
-        </Link>
-        <p className="pd-note">샘플 데이터로 만든 시연용 화면이에요. 다른 앱 아이콘은 눌러도 열리지 않아요.</p>
-      </aside>
-
       <div className="pd-phone">
         <div ref={screenRef} className={`pd-screen phase-${phase} ${resume ? 'resume' : ''}`} style={style}>
           <div className={`pd-status ${inApp ? 'dark' : ''}`} aria-hidden="true">
@@ -211,7 +175,7 @@ export default function PhoneDemo() {
           {/* 실제 앱 */}
           {launched && (
             <div className="pd-app-layer" aria-hidden={!inApp}>
-              <iframe key={frameKey} src={appUrl()} title="EASY TABLE 앱" className="pd-frame" tabIndex={inApp ? 0 : -1} />
+              <iframe src={appUrl()} title="EASY TABLE 앱" className="pd-frame" tabIndex={inApp ? 0 : -1} />
             </div>
           )}
 
