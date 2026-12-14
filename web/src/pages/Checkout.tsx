@@ -42,7 +42,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="screen checkout">
+    <div className="screen checkout plain">
       <header className="top-bar centered">
         <BackButton />
         <h1>주문 · 결제</h1>

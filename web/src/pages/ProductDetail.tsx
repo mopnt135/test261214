@@ -163,7 +163,7 @@ function ProductDetail() {
         </button>
         {product.soldOut ? (
           <button type="button" className="btn btn-primary btn-grow btn-soldout" onClick={() => setSoldOutOpen(true)}>
-            품절 · 재입고 알림 받기
+            품절된 상품이에요
           </button>
         ) : (
           <button type="button" className="btn btn-primary btn-grow" onClick={() => navigate(`/checkout/${product.id}`)}>

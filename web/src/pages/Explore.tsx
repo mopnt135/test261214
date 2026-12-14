@@ -70,7 +70,7 @@ export default function Explore() {
             ref={inputRef}
             type="search"
             value={q}
-            placeholder="밀키트 이름이나 재료를 검색해요"
+            placeholder="밀키트, 재료, 요리 이름 검색"
             aria-label="밀키트 검색"
             onChange={(e) => update('q', e.target.value)}
           />
@@ -101,7 +101,7 @@ export default function Explore() {
 
         <div className="result-row">
           <span>
-            <strong>{list.length}</strong>개
+            총 <strong>{list.length}</strong>개
           </span>
           <select value={sort} aria-label="정렬" onChange={(e) => update('sort', e.target.value === 'popular' ? null : e.target.value)}>
             {Object.entries(sorts).map(([k, v]) => (

@@ -1,22 +1,28 @@
 /*
   디자인 값 메모
-  Figma 원본 색상은 아직 확인하지 못했어요. (Figma Starter 요금제 사용 한도)
-  아래 색은 임시값이에요. Figma에서 확인되면 이 변수만 바꾸면 돼요.
+  색은 Figma 화면 캡처(01~12)에서 뽑은 값이에요.
   글자 16px 이상, 누르는 영역 44px 이상 (PRD NFR-04)
 */
 :root {
-  --primary: #ff6b2c;
-  --primary-dark: #e2541a;
-  --primary-soft: #fff1ea;
-  --text: #1e1e1e;
-  --text-sub: #5f5f5f;
-  --text-mute: #8a8a8a;
-  --line: #ececec;
-  --surface: #f7f5f2;
-  --bg: #ffffff;
-  --success: #1fa463;
-  --warn: #f5a524;
-  --error: #e5484d;
+  --primary: #ff702f;
+  --primary-dark: #e85d1d;
+  --primary-soft: #ffe3d4;
+  --primary-line: #ffc9ad;
+  --text: #222222;
+  --text-sub: #5f5a57;
+  --text-mute: #8f8883;
+  --line: #f1e6df;
+  --surface: #fff5ef;
+  --card: #ffffff;
+  --bg: #fff5ef;
+  --plain: #ffffff;
+  --thumb: linear-gradient(135deg, #ffd9c3 0%, #ffeee4 100%);
+  --success: #2fa36b;
+  --warn: #ff702f;
+  --error: #e2483d;
+  --error-soft: #fde4e2;
+  --star: #ffb020;
+  --star-off: #e3d8d0;
   --radius: 14px;
   --radius-lg: 20px;
   --app-width: 430px;
@@ -25,7 +31,7 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--text);
-  background: #ece9e4;
+  background: #ebe4df;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
 }
@@ -111,6 +117,11 @@ button:disabled {
   padding-bottom: 96px;
 }
 
+/* Figma 08 결제하기, 09 결제 완료는 흰 배경이에요. */
+.screen.plain {
+  background: var(--plain);
+}
+
 .content {
   padding: 0 20px;
 }
@@ -169,8 +180,14 @@ button:disabled {
 }
 
 .btn-outline {
-  border: 1.5px solid var(--line);
-  background: #fff;
+  border: 1.5px solid #e6dcd5;
+  background: var(--card);
+}
+
+.btn-outline-primary {
+  border: 1.5px solid var(--primary);
+  background: var(--card);
+  color: var(--primary);
 }
 
 .btn-outline:disabled {
@@ -187,8 +204,9 @@ button:disabled {
 .btn-square {
   width: 54px;
   padding: 0;
-  border: 1.5px solid var(--line);
-  background: #fff;
+  border: 1.5px solid var(--primary);
+  background: var(--card);
+  color: var(--primary);
 }
 
 .btn-square:disabled {
@@ -200,11 +218,12 @@ button:disabled {
 }
 
 .btn-soldout {
-  background: #5c5c5c;
+  background: #cfc8c3;
+  color: #fff;
 }
 
 .btn-soldout:hover:not(:disabled) {
-  background: #444;
+  background: #bdb5b0;
 }
 
 .link-btn {
@@ -226,7 +245,7 @@ button:disabled {
 }
 
 .icon-btn:hover {
-  background: var(--surface);
+  background: rgb(0 0 0 / 0.04);
 }
 
 .count {
@@ -255,7 +274,7 @@ button:disabled {
   width: 100%;
   max-width: var(--app-width);
   transform: translateX(-50%);
-  background: #fff;
+  background: var(--card);
 }
 
 .bottom-bar {
@@ -315,14 +334,33 @@ button:disabled {
   justify-content: space-between;
   min-height: 56px;
   padding: 0 12px 0 20px;
-  background: rgb(255 255 255 / 0.96);
+  background: rgb(255 245 239 / 0.96);
   backdrop-filter: blur(6px);
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.logo em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.location svg:first-child {
   color: var(--primary);
 }
 
@@ -364,10 +402,11 @@ button:disabled {
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   padding: 0 14px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
   color: var(--text-mute);
   text-align: left;
 }
@@ -425,7 +464,7 @@ button:disabled {
   min-height: 150px;
   padding: 20px;
   scroll-snap-align: start;
-  background: linear-gradient(135deg, #ff8a4c, var(--primary));
+  background: var(--primary);
   color: #fff;
 }
 
@@ -447,9 +486,10 @@ button:disabled {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.25);
+  background: #fff;
   font-size: 13px;
   font-weight: 700;
+  color: var(--primary);
 }
 
 .banner-img {
@@ -489,10 +529,11 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--primary-soft);
+  background: var(--card);
   color: var(--primary);
 }
 
@@ -502,8 +543,8 @@ button:disabled {
   gap: 12px;
   margin-bottom: 24px;
   padding: 14px;
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: var(--radius-lg);
+  background: var(--card);
 }
 
 .continue-cooking .texts {
@@ -513,11 +554,21 @@ button:disabled {
 
 .continue-cooking .small {
   font-size: 13px;
-  color: var(--text-sub);
+  font-weight: 600;
+  color: var(--primary);
 }
 
 .continue-cooking .name {
+  display: flex;
+  gap: 4px;
+  font-size: 16px;
   font-weight: 700;
+}
+
+.continue-cooking .ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .progress-bar {
@@ -525,7 +576,7 @@ button:disabled {
   margin-top: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: #e2ded8;
+  background: var(--primary-soft);
 }
 
 .progress-bar span {
@@ -538,8 +589,8 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
+  padding: 0 16px;
+  border-radius: 999px;
   background: var(--primary);
   font-size: 15px;
   font-weight: 700;
@@ -573,6 +624,7 @@ button:disabled {
   justify-content: center;
   width: 100%;
   aspect-ratio: 1;
+  background: var(--thumb);
 }
 
 .thumb span {
@@ -601,8 +653,43 @@ button:disabled {
 }
 
 .product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
+}
+
+.product-card-link {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-like {
+  position: absolute;
+  /* 사진은 정사각형이라 카드 폭(100cqw)만큼 내려가면 사진 아래 끝이에요. */
+  top: calc(100cqw - 48px);
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.card-like span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  color: var(--text);
+}
+
+.card-like.liked span {
+  color: var(--error);
 }
 
 .product-card-img {
@@ -616,17 +703,24 @@ button:disabled {
   position: absolute;
   top: 8px;
   left: 8px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary);
   font-size: 12px;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: #fff;
+}
+
+.badge-hot {
+  background: var(--error);
+}
+
+.badge-new {
+  background: var(--success);
 }
 
 .badge-sold {
   background: #3a3a3a;
-  color: #fff;
 }
 
 .product-card-brand {
@@ -652,7 +746,10 @@ button:disabled {
 }
 
 .product-card-meta {
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
   font-size: 14px;
   color: var(--text-sub);
 }
@@ -667,7 +764,7 @@ button:disabled {
 
 .product-card-rating svg,
 .rating svg {
-  color: #ffb400;
+  color: var(--star);
 }
 
 /* ---------- 탐색 ---------- */
@@ -688,17 +785,17 @@ button:disabled {
   flex: 0 0 auto;
   min-height: 40px;
   padding: 0 16px;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--card);
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .chip.active {
-  border-color: var(--text);
-  background: var(--text);
+  border-color: var(--primary);
+  background: var(--primary);
   color: #fff;
 }
 
@@ -741,6 +838,11 @@ button:disabled {
   height: 330px;
 }
 
+.hero .page-indicator {
+  bottom: 36px;
+  right: 20px;
+}
+
 .top-controls {
   position: absolute;
   top: calc(12px + env(safe-area-inset-top));
@@ -763,8 +865,8 @@ button:disabled {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
 }
 
 .round-btn.liked {
@@ -776,7 +878,7 @@ button:disabled {
   margin-top: -24px;
   padding: 24px 20px 0;
   border-radius: 24px 24px 0 0;
-  background: #fff;
+  background: var(--bg);
 }
 
 .brand {
@@ -801,6 +903,7 @@ button:disabled {
 .rating span {
   margin-left: 4px;
   color: var(--text-mute);
+  text-decoration: underline;
 }
 
 .price {
@@ -829,7 +932,7 @@ button:disabled {
   gap: 2px;
   padding: 12px 4px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
   text-align: center;
 }
 
@@ -854,10 +957,15 @@ button:disabled {
   margin-top: 16px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: #e9f7ef;
+  background: var(--primary-soft);
   font-size: 15px;
   font-weight: 600;
-  color: #157347;
+  color: #b4471a;
+}
+
+.beginner-note svg {
+  flex: 0 0 auto;
+  color: var(--primary);
 }
 
 .guide-preview {
@@ -866,10 +974,10 @@ button:disabled {
   gap: 12px;
   margin-top: 12px;
   padding: 14px;
-  border: 1.5px solid var(--primary);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--primary-soft);
-  color: var(--primary-dark);
+  background: var(--card);
+  color: var(--primary);
 }
 
 .guide-preview .texts {
@@ -890,16 +998,16 @@ button:disabled {
 .allergy-card {
   margin-top: 12px;
   padding: 12px 14px 14px;
-  border: 1.5px solid #f7d9a8;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fffaf0;
+  background: var(--card);
 }
 
 .allergy-head {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #b26a00;
+  color: var(--primary);
 }
 
 .allergy-head h2 {
@@ -918,9 +1026,9 @@ button:disabled {
 
 .allergen-chips li {
   padding: 4px 10px;
-  border-radius: 8px;
-  background: #fff;
-  border: 1px solid #f0d29c;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--primary-line);
   font-size: 15px;
   font-weight: 600;
 }
@@ -946,7 +1054,7 @@ button:disabled {
 }
 
 .tabs button.active {
-  border-color: var(--text);
+  border-color: var(--primary);
   color: var(--text);
 }
 
@@ -971,7 +1079,7 @@ button:disabled {
   margin-top: 16px;
   padding: 14px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
 }
 
 .detail-panel dt {
@@ -1154,7 +1262,11 @@ button:disabled {
   margin-top: 24px;
   padding: 16px 0;
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--card);
+}
+
+.stats li:last-child strong {
+  color: var(--primary);
 }
 
 .stats li {
@@ -1183,8 +1295,9 @@ button:disabled {
   width: 100%;
   margin-top: 16px;
   padding: 16px;
-  border: 1.5px dashed #d8d2c9;
+  border: 1.5px dashed var(--primary);
   border-radius: var(--radius-lg);
+  background: var(--card);
   text-align: left;
   cursor: pointer;
 }
@@ -1244,11 +1357,11 @@ button:disabled {
   justify-content: center;
   width: 46px;
   height: 46px;
-  color: #d6d6d6;
+  color: var(--star-off);
 }
 
 .stars button.on {
-  color: #ffb400;
+  color: var(--star);
 }
 
 .close-corner {
@@ -1275,7 +1388,7 @@ button:disabled {
   flex: 1;
   height: 6px;
   border-radius: 3px;
-  background: var(--line);
+  background: var(--primary-soft);
 }
 
 .segments span.on {
@@ -1336,8 +1449,9 @@ button:disabled {
 
 .step-ingredients li {
   padding: 5px 12px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--card);
   font-size: 15px;
   font-weight: 600;
 }
@@ -1349,17 +1463,17 @@ button:disabled {
   margin-top: 16px;
   padding: 14px 16px 14px 20px;
   border-radius: var(--radius-lg);
-  background: var(--text);
-  color: #fff;
+  background: var(--card);
+  color: var(--text);
 }
 
 .timer.finished {
-  background: var(--success);
+  outline: 2px solid var(--success);
 }
 
 .timer .label {
   font-size: 14px;
-  opacity: 0.8;
+  color: var(--text-sub);
 }
 
 .timer .time {
@@ -1382,8 +1496,8 @@ button:disabled {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.15);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text-sub);
 }
 
 .timer-play {
@@ -1398,7 +1512,7 @@ button:disabled {
 }
 
 .timer-play:disabled {
-  background: rgb(255 255 255 / 0.3);
+  background: #cfc8c3;
 }
 
 .tip {
@@ -1407,22 +1521,27 @@ button:disabled {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  background: #fff8e1;
+  background: var(--primary-soft);
   font-size: 15px;
 }
 
 .tip svg {
   flex: 0 0 auto;
   margin-top: 2px;
-  color: #e0a100;
+  color: var(--primary);
+}
+
+.tip strong {
+  margin-right: 4px;
+  color: var(--primary);
 }
 
 .safety {
   margin-top: 12px;
   padding: 12px 14px;
-  border: 1.5px solid #ffd0d2;
+  border: 1px solid #f7c9c5;
   border-radius: var(--radius);
-  background: #fff5f5;
+  background: var(--card);
 }
 
 .safety h3 {
@@ -1432,7 +1551,7 @@ button:disabled {
   margin-bottom: 6px;
   font-size: 15px;
   font-weight: 800;
-  color: #c62f35;
+  color: var(--error);
 }
 
 .safety li {
@@ -1445,7 +1564,7 @@ button:disabled {
 .safety li svg {
   flex: 0 0 auto;
   margin-top: 3px;
-  color: #c62f35;
+  color: var(--error);
 }
 
 .btn-prev {
@@ -1483,17 +1602,18 @@ button:disabled {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
-  color: #fff;
 }
 
 .dialog-icon.warn {
-  background: var(--warn);
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .dialog-icon.error {
-  background: var(--error);
+  background: var(--error-soft);
+  color: var(--error);
 }
 
 .dialog h2 {
@@ -1976,42 +2096,59 @@ button:disabled {
 }
 
 .quick-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 24px;
 }
 
 .quick {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-height: 120px;
-  padding: 16px 14px;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px 10px 12px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  color: #fff;
+  background: var(--card);
 }
 
-.quick svg {
-  margin-bottom: 8px;
+.quick-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.quick .texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .quick strong {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.3;
 }
 
-.quick span {
-  font-size: 13px;
-  opacity: 0.9;
+.quick .texts span {
+  font-size: 14px;
+  color: var(--text-sub);
 }
 
-.quick.qr {
-  background: var(--primary);
+.quick > svg {
+  color: var(--text-mute);
 }
 
-.quick.ai {
-  background: #2f2f2f;
+.greeting em {
+  font-style: normal;
+  color: var(--primary);
 }
 
 /* ---------- QR 찍기 ---------- */
@@ -2137,4 +2274,70 @@ button:disabled {
   aspect-ratio: 1;
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+
+/* ---------- Figma 맞춤 보조 ---------- */
+.accent {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.plain .top-bar {
+  background: rgb(255 255 255 / 0.96);
+}
+
+.plain .card {
+  border-color: #eeeeee;
+}
+
+.order-summary {
+  border: 0;
+  background: #f7f7f7;
+}
+
+.amounts dd.accent {
+  color: var(--primary);
+}
+
+.tip strong {
+  display: inline;
+}
+
+.center-text {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.small-text {
+  font-size: 14px;
+}
+
+.order-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.my-stats {
+  margin: 4px 0 16px;
+}
+
+.my-links {
+  margin: 0 0 24px;
+}
+
+.section-title h2 svg {
+  vertical-align: -2px;
+  color: var(--primary);
+}
+
+.stats {
+  text-align: center;
+}
+
+/* Figma 05 조리 완료: 아래 버튼 영역도 같은 배경색이에요. */
+.done .bottom-actions {
+  background: var(--bg);
 }

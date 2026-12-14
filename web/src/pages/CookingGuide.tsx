@@ -60,7 +60,7 @@ function CookingGuide() {
         </button>
         <h1>{product.name}</h1>
         <span className="step-count" aria-label={`전체 ${total}단계 중 ${step + 1}단계`}>
-          {step + 1}/{total}
+          {step + 1} / {total}
         </span>
       </header>
 
@@ -92,7 +92,10 @@ function CookingGuide() {
         {current.tip && (
           <p className="tip">
             <Lightbulb size={20} aria-hidden="true" />
-            <span>{current.tip}</span>
+            <span>
+              <strong>초보 팁</strong>
+              {current.tip}
+            </span>
           </p>
         )}
 

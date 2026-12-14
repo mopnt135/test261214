@@ -73,4 +73,5 @@ npm run lint     # 코드 검사 (oxlint)
 - 새 화면은 `src/pages/`에 만들고 `src/App.tsx`에 주소를 추가해요.
 - 주소의 상품 id가 바뀌어도 같은 화면 컴포넌트가 재사용되므로, 상품별 상태는 `key`로 초기화해요. (`ProductDetail`, `CookingGuide` 참고)
 - `useEffect`는 정리 함수 말고는 아무것도 반환하지 않게 중괄호로 감싸요. (`window.scrollTo`가 Promise를 반환하는 브라우저가 있음)
-- 새 스타일은 `src/index.css` 맨 위 색상 변수를 써요. 기존 코드에는 색상값을 직접 적은 곳이 남아 있어요. Figma 색상을 맞출 때 변수로 정리해요.
+- 새 스타일은 `src/index.css` 맨 위 색상 변수를 써요. 변수 값은 Figma 화면 캡처에서 뽑은 색이에요. AI, QR 화면 등 일부에는 색상값을 직접 적은 곳이 남아 있어요.
+- 화면을 바꾸면 Figma 화면(01~12)과 나란히 놓고 비교해요. 다르게 만든 부분은 `web/README.md` 표에 적어요.

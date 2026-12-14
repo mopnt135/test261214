@@ -10,6 +10,8 @@ import OrderComplete from './pages/OrderComplete'
 import CookingGuide from './pages/CookingGuide'
 import CookingDone from './pages/CookingDone'
 import AiSearch from './pages/AiSearch'
+import Orders from './pages/Orders'
+import My from './pages/My'
 import NotFound from './pages/NotFound'
 
 // 카메라·QR 라이브러리는 QR 화면을 열 때만 불러와요.
@@ -35,6 +37,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explore" element={<Explore />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/my" element={<My />} />
             <Route path="/ai" element={<AiSearch />} />
             <Route path="/qr" element={<Suspense fallback={null}><QrScan /></Suspense>} />
             <Route path="/qr-samples" element={<Suspense fallback={null}><QrSamples /></Suspense>} />
