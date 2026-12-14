@@ -4,6 +4,7 @@ import { Bell, Bot, ChevronDown, ChevronRight, Clock, Flame, MapPin, ScanLine, S
 import { findProduct, products } from '../data/products'
 import { useStore } from '../store'
 import { ProductCard, SampleNotice, TabBar, Thumb } from '../components/ui'
+import InstallCard from '../components/InstallCard'
 
 const banners = [
   { eyebrow: '첫 요리 도전 세트', title: '실패 없는 3단계\n밀키트 모음', pill: '최대 20% 할인', productId: 'tomato-spaghetti' },
@@ -50,10 +51,27 @@ export default function Home() {
           <em>15</em>분이면 충분해요
         </h1>
 
-        <button type="button" className="search-bar" onClick={() => navigate('/explore?focus=1')}>
-          <Search size={20} aria-hidden="true" />
-          <span>어떤 요리가 먹고 싶나요?</span>
-        </button>
+        {/* 검색창 오른쪽에 QR 찍기, 바로 아래에 AI 찾기를 두어 "찾는 방법 3가지"를 한곳에 모았어요. */}
+        <div className="search-bar home-search">
+          <button type="button" className="search-open" onClick={() => navigate('/explore?focus=1')}>
+            <Search size={20} aria-hidden="true" />
+            <span>어떤 요리가 먹고 싶나요?</span>
+          </button>
+          <Link to="/qr" className="search-qr" aria-label="QR 찍어서 상품 찾기">
+            <ScanLine size={22} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <Link to="/ai" className="ai-ask">
+          <span className="ai-ask-icon">
+            <Bot size={18} aria-hidden="true" />
+          </span>
+          <span className="ai-ask-text">
+            <strong>AI에게 물어보기</strong>
+            <span>말로 적으면 찾아줘요</span>
+          </span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
 
         <section className="banner-wrap" aria-label="기획전">
           <div
@@ -114,30 +132,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* UT 개선 01: QR 스캔을 홈 첫 화면에 배치. Figma에는 없는 영역이에요. */}
-        <div className="quick-actions">
-          <Link to="/qr" className="quick">
-            <span className="quick-icon">
-              <ScanLine size={22} aria-hidden="true" />
-            </span>
-            <span className="texts">
-              <strong>QR 찍고 바로 보기</strong>
-              <span>포장의 QR로 상품 확인</span>
-            </span>
-            <ChevronRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/ai" className="quick">
-            <span className="quick-icon">
-              <Bot size={22} aria-hidden="true" />
-            </span>
-            <span className="texts">
-              <strong>AI에게 물어보기</strong>
-              <span>말로 조건을 적어 찾기</span>
-            </span>
-            <ChevronRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-
         <section aria-labelledby="rec-title">
           <div className="section-title">
             <h2 id="rec-title">오늘의 추천 밀키트</h2>
@@ -149,6 +143,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <InstallCard dismissible />
         <SampleNotice />
       </main>
       <TabBar />

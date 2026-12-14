@@ -2341,3 +2341,205 @@ button:disabled {
 .done .bottom-actions {
   background: var(--bg);
 }
+
+/* ---------- 홈 검색 영역: 검색 + QR + AI ---------- */
+.home-search {
+  gap: 0;
+  padding: 0 4px 0 0;
+}
+
+.home-search:focus-within {
+  outline: 0;
+}
+
+.search-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 50px;
+  padding-left: 14px;
+  font-size: 16px;
+  color: var(--text-mute);
+  text-align: left;
+}
+
+.search-open span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-qr {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--primary);
+}
+
+.search-qr::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 1px;
+  background: var(--line);
+  content: '';
+}
+
+.search-qr:hover {
+  background: var(--surface);
+}
+
+.search-open:focus-visible,
+.search-qr:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.ai-ask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--primary-line);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.ai-ask-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+}
+
+.ai-ask-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.ai-ask-text strong {
+  font-size: 16px;
+}
+
+.ai-ask-text span {
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--text-sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-ask > svg {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+/* ---------- 바탕화면에 추가 ---------- */
+.install-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.install-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.install-text {
+  padding-right: 32px;
+}
+
+.install-text h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.install-text p {
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.install-btn {
+  grid-column: 1 / -1;
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.install-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.install-guide {
+  align-items: stretch;
+  text-align: left;
+}
+
+.install-guide h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.install-guide ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-left: 22px;
+  font-size: 16px;
+}
+
+.install-guide svg {
+  vertical-align: -3px;
+  color: var(--primary);
+}
+
+.install-note {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.my-stats + .install-card {
+  margin: 0 0 16px;
+}
+
+@media (max-width: 360px) {
+  .banner-title {
+    font-size: 18px;
+  }
+}

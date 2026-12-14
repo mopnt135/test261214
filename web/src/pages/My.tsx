@@ -3,6 +3,7 @@ import { ChevronRight, Heart, ScanLine, Bot } from 'lucide-react'
 import { products } from '../data/products'
 import { useStore } from '../store'
 import { ProductCard, SampleNotice, TabBar } from '../components/ui'
+import InstallCard from '../components/InstallCard'
 
 // Figma 탭바의 '마이'. 로그인 없이 쓰는 서비스라(정책 P-01) 이 브라우저 기록만 보여줘요.
 export default function My() {
@@ -30,6 +31,8 @@ export default function My() {
             <span>요리 레벨</span>
           </li>
         </ul>
+
+        <InstallCard />
 
         <div className="quick-actions my-links">
           <Link to="/qr" className="quick">
