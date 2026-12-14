@@ -1,0 +1,24 @@
+# 저장소 전체에 적용돼요. (web/ 같은 하위 폴더 포함)
+
+# 민감한 키 파일: API 키, 비밀번호 등은 절대 올리지 않아요.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 배포 도구가 만드는 로컬 설정
+.vercel
+.firebase
+
+# 설치 파일과 빌드 결과물
+node_modules
+dist
+dist-ssr
+
+# 운영체제, 편집기 파일
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
