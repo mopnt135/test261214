@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import jsQR from 'jsqr'
-import { CameraOff, ImageUp, QrCode, Search } from 'lucide-react'
-import { products } from '../data/products'
+import { CameraOff, CircleCheck, ImageUp, QrCode, ScanLine, Search } from 'lucide-react'
+import { products, type Product } from '../data/products'
 import { parseQr, type QrResult } from '../qr'
 import { BackButton, Dialog } from '../components/ui'
 
 type CamState = 'starting' | 'scanning' | 'denied' | 'unsupported'
+
+/** '찍은 걸로 하고 넘어가기' 진행 단계: 인식 중 → 인식 완료 → 상품 상세로 이동 */
+type Simulate = { stage: 'reading' | 'found'; product: Product } | null
+
+const READ_MS = 700
+const FOUND_MS = 800
 
 export default function QrScan() {
   const navigate = useNavigate()
@@ -16,6 +22,8 @@ export default function QrScan() {
   const pausedRef = useRef(false)
   const [cam, setCam] = useState<CamState>('starting')
   const [invalid, setInvalid] = useState<QrResult | null>(null)
+  const [sim, setSim] = useState<Simulate>(null)
+  const simTimers = useRef<number[]>([])
 
   const stopCamera = () => {
     streamRef.current?.getTracks().forEach((t) => t.stop())
@@ -92,6 +100,24 @@ export default function QrScan() {
     }
   }, [handle])
 
+  useEffect(() => {
+    const list = simTimers.current
+    return () => list.forEach(clearTimeout)
+  }, [])
+
+  // 시연용: 판매 중인 상품 하나를 무작위로 골라, 그 상품 QR을 찍은 것처럼 넘어가요.
+  const simulateScan = () => {
+    if (sim) return
+    const onSale = products.filter((p) => !p.soldOut)
+    const product = onSale[Math.floor(Math.random() * onSale.length)]
+    pausedRef.current = true
+    setSim({ stage: 'reading', product })
+    simTimers.current.push(
+      window.setTimeout(() => setSim({ stage: 'found', product }), READ_MS),
+      window.setTimeout(() => handle(`easytable:product:${product.id}`), READ_MS + FOUND_MS),
+    )
+  }
+
   // 사진첩의 QR 이미지로도 열 수 있어요. (카메라를 못 쓰는 경우 대체 수단)
   const readImage = (file: File) => {
     const img = new Image()
@@ -127,7 +153,26 @@ export default function QrScan() {
           <canvas ref={canvasRef} hidden />
           {cam === 'scanning' && <span className="frame" aria-hidden="true" />}
           {cam === 'starting' && <p className="cam-msg">카메라를 켜는 중이에요…</p>}
-          {(cam === 'denied' || cam === 'unsupported') && (
+          {sim && (
+            <div className={`sim-overlay ${sim.stage}`} role="status" aria-live="polite">
+              {sim.stage === 'reading' ? (
+                <>
+                  <span className="sim-line" aria-hidden="true" />
+                  <QrCode size={64} aria-hidden="true" />
+                  <strong>QR 코드를 읽는 중이에요…</strong>
+                </>
+              ) : (
+                <>
+                  <CircleCheck size={56} aria-hidden="true" />
+                  <strong>QR을 인식했어요</strong>
+                  <span>
+                    {sim.product.emoji} {sim.product.name}
+                  </span>
+                </>
+              )}
+            </div>
+          )}
+          {(cam === 'denied' || cam === 'unsupported') && !sim && (
             <div className="cam-msg" role="alert">
               <CameraOff size={32} aria-hidden="true" />
               <strong>{cam === 'denied' ? '카메라 사용이 허용되지 않았어요' : '이 기기에서는 카메라를 쓸 수 없어요'}</strong>
@@ -140,6 +185,12 @@ export default function QrScan() {
           )}
         </div>
         <p className="qr-guide">밀키트 포장의 QR 코드를 네모 칸 안에 맞춰 주세요.</p>
+
+        <button type="button" className="btn btn-primary sim-btn" onClick={simulateScan} disabled={!!sim}>
+          <ScanLine size={20} aria-hidden="true" />
+          {sim ? '상품 화면으로 넘어가는 중…' : 'QR 찍은 걸로 하고 넘어가기'}
+        </button>
+        <p className="sim-help">시연용이에요. 판매 중인 밀키트 하나를 무작위로 찍은 것처럼 상품 화면이 열려요.</p>
 
         <div className="qr-alt">
           <label className="btn btn-outline">
