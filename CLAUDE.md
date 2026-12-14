@@ -24,6 +24,7 @@ web/                   프론트엔드 (React 19, Vite, TypeScript)
   src/components/ui.tsx  공통 부품 (상품 카드, 탭바, 대화상자, 토스트)
   src/data/products.ts 샘플 상품 데이터
   src/ai/mockAi.ts     규칙 기반 모의 AI (AI 밀키트 찾기)
+  src/qr.ts            상품 QR 주소 규칙 (P-02)
   src/store.tsx        브라우저 저장소(localStorage) 기반 상태
   src/index.css        전체 스타일. 맨 위에 색상 변수
 ```

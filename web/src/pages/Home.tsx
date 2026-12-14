@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Bot, ChevronRight, Clock, Search, Sparkles, Tent, User } from 'lucide-react'
+import { Bot, Clock, ScanLine, Search, Sparkles, Tent, User } from 'lucide-react'
 import { findProduct, products } from '../data/products'
 import { useStore } from '../store'
 import { CartButton, ProductCard, SampleNotice, TabBar, Thumb } from '../components/ui'
@@ -29,7 +29,12 @@ export default function Home() {
     <div className="screen with-tabbar">
       <header className="app-header">
         <span className="logo">EASY TABLE</span>
-        <CartButton />
+        <div className="header-actions">
+          <Link to="/qr" className="icon-btn" aria-label="QR 찍기">
+            <ScanLine size={22} aria-hidden="true" />
+          </Link>
+          <CartButton />
+        </div>
       </header>
 
       <main className="content">
@@ -44,14 +49,19 @@ export default function Home() {
           <span>밀키트 이름이나 재료를 검색해요</span>
         </button>
 
-        <Link to="/ai" className="ai-entry">
-          <Bot size={26} aria-hidden="true" />
-          <span className="texts">
-            <strong>AI에게 말로 물어보기</strong>
-            <span>"혼자 15분 안에 만드는 한식" 처럼 적어 보세요</span>
-          </span>
-          <ChevronRight size={20} aria-hidden="true" />
-        </Link>
+        {/* UT 개선 01: QR 스캔을 홈의 주요 영역에 크게 배치 */}
+        <div className="quick-actions">
+          <Link to="/qr" className="quick qr">
+            <ScanLine size={30} aria-hidden="true" />
+            <strong>QR 찍고 바로 보기</strong>
+            <span>포장의 QR로 상품 정보 확인</span>
+          </Link>
+          <Link to="/ai" className="quick ai">
+            <Bot size={30} aria-hidden="true" />
+            <strong>AI에게 물어보기</strong>
+            <span>말로 조건을 적어 찾기</span>
+          </Link>
+        </div>
 
         <section className="banner-wrap" aria-label="기획전">
           <div

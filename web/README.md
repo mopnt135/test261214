@@ -31,8 +31,20 @@ npm run dev
 | 08 결제하기 | `#/checkout/{상품 id}` |
 | 09 결제 완료 | `#/order-complete` |
 | (Figma 없음) AI 밀키트 찾기 | `#/ai` |
+| (Figma 없음) QR 찍고 바로 보기 | `#/qr` |
+| (Figma 없음) 시연용 QR 코드 모음 | `#/qr-samples` |
 
-상품 QR 코드는 `#/product/{상품 id}` 주소로 연결하면 돼요.
+## QR 찍고 바로 보기
+
+- 홈 상단의 QR 버튼이나 머리글의 QR 아이콘으로 열어요. UT 개선 01(QR 기능이 눈에 띄지 않음)을 반영했어요.
+- 휴대폰 카메라로 상품 QR을 찍으면 상품 상세가 열려요. (`src/pages/QrScan.tsx`, `src/qr.ts`)
+- QR에는 상품 상세 주소 `…/#/product/{상품 id}`를 넣어요.
+- 정책 P-02, P-11에 따라 예외도 안내해요.
+  - EASY TABLE QR이 아니면 "EASY TABLE QR이 아니에요"와 다시 찍기, 직접 검색하기
+  - 없는 상품이면 "판매가 끝난 상품이에요"
+  - 카메라를 못 쓰면 원인 안내와 함께 QR 사진으로 열기, 직접 검색하기
+- 발표용으로 "카메라 없이 체험하기" 버튼과 `#/qr-samples` QR 코드 모음을 넣었어요.
+- 카메라는 https 주소나 localhost에서만 켜져요. Vercel 배포 주소는 https라서 괜찮아요.
 
 ## AI 밀키트 찾기 (시연용 모의 AI)
 

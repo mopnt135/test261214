@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { StoreProvider } from './store'
 import { Toast } from './components/ui'
@@ -11,6 +11,10 @@ import CookingGuide from './pages/CookingGuide'
 import CookingDone from './pages/CookingDone'
 import AiSearch from './pages/AiSearch'
 import NotFound from './pages/NotFound'
+
+// 카메라·QR 라이브러리는 QR 화면을 열 때만 불러와요.
+const QrScan = lazy(() => import('./pages/QrScan'))
+const QrSamples = lazy(() => import('./pages/QrSamples'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -32,6 +36,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/explore" element={<Explore />} />
             <Route path="/ai" element={<AiSearch />} />
+            <Route path="/qr" element={<Suspense fallback={null}><QrScan /></Suspense>} />
+            <Route path="/qr-samples" element={<Suspense fallback={null}><QrSamples /></Suspense>} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/checkout/:id" element={<Checkout />} />
             <Route path="/order-complete" element={<OrderComplete />} />
