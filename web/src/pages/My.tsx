@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Heart, ScanLine, Bot } from 'lucide-react'
+import { ChevronRight, Heart, ScanLine, Bot, Smartphone } from 'lucide-react'
+import { isDemoFrame } from '../install'
 import { products } from '../data/products'
 import { useStore } from '../store'
 import { ProductCard, SampleNotice, TabBar } from '../components/ui'
@@ -53,6 +54,18 @@ export default function My() {
             </span>
             <ChevronRight size={18} aria-hidden="true" />
           </Link>
+          {!isDemoFrame && (
+            <Link to="/demo" className="quick">
+              <span className="quick-icon">
+                <Smartphone size={22} aria-hidden="true" />
+              </span>
+              <span className="texts">
+                <strong>휴대폰 화면으로 체험하기</strong>
+                <span>바탕화면에서 앱을 실행하는 모습 보기</span>
+              </span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         <section aria-labelledby="like-title">

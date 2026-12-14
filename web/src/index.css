@@ -2543,3 +2543,464 @@ button:disabled {
     font-size: 18px;
   }
 }
+
+/* ---------- 휴대폰 체험 화면 (#/demo) ---------- */
+.pd-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  min-height: 100dvh;
+  padding: 20px;
+  background: radial-gradient(circle at 30% 20%, #fff1e8, #f1e4dc 60%, #e8d9cf);
+}
+
+.pd-side {
+  max-width: 300px;
+}
+
+.pd-eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pd-side h1 {
+  margin: 6px 0 16px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.pd-side ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: var(--text-sub);
+}
+
+.pd-restart {
+  width: 100%;
+}
+
+.pd-side .btn-text {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.pd-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-mute);
+}
+
+.pd-phone {
+  flex: 0 0 auto;
+  height: min(844px, calc(100dvh - 40px));
+  aspect-ratio: 390 / 844;
+  padding: 12px;
+  border-radius: 56px;
+  background: #1c1c1e;
+  box-shadow: 0 30px 60px rgb(60 30 10 / 0.25), inset 0 0 0 2px #3a3a3c;
+}
+
+.pd-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 44px;
+  background: linear-gradient(160deg, #ffb48a 0%, #ff8a55 35%, #c4589a 75%, #6b4bb8 100%);
+  container-type: size;
+  font-size: 16px;
+}
+
+.pd-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 4px 26px 0 30px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.2s;
+  pointer-events: none;
+}
+
+.pd-status.dark {
+  color: var(--text);
+}
+
+.pd-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pd-home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 18px 18px;
+}
+
+.pd-widget-date {
+  margin: 6px 4px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.pd-widget-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  text-align: left;
+}
+
+.pd-widget-card > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.pd-widget-card strong {
+  font-size: 16px;
+}
+
+.pd-widget-card span span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.pd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 6px;
+  margin-top: 24px;
+}
+
+.pd-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: #fff;
+}
+
+.pd-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+  transition: transform 0.12s;
+}
+
+.pd-easy .pd-icon {
+  border-radius: 14px;
+  animation: pd-pulse 1.8s ease-in-out infinite;
+}
+
+.phase-app .pd-easy .pd-icon,
+.resume .pd-easy .pd-icon {
+  animation: none;
+}
+
+.pd-app:active .pd-icon {
+  transform: scale(0.9);
+}
+
+.pd-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+.pd-hint {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  padding: 4px 10px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--primary);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+  animation: pd-bob 1.4s ease-in-out infinite;
+}
+
+.pd-hint::after {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #fff;
+  content: '';
+}
+
+.pd-pages {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.pd-pages i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+}
+
+.pd-pages i.on {
+  background: #fff;
+}
+
+.pd-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 12px 10px;
+  border-radius: 30px;
+  background: rgb(255 255 255 / 0.25);
+  backdrop-filter: blur(12px);
+}
+
+.pd-app-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  background: var(--bg);
+  transform-origin: var(--ox) var(--oy);
+}
+
+.phase-splash .pd-app-layer,
+.phase-app .pd-app-layer,
+.phase-closing .pd-app-layer,
+.resume.phase-opening .pd-app-layer {
+  visibility: visible;
+}
+
+.resume.phase-opening .pd-app-layer {
+  animation: pd-open 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.phase-closing .pd-app-layer {
+  animation: pd-close 0.32s ease-in both;
+}
+
+.pd-frame {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 66px);
+  border: 0;
+  background: var(--bg);
+}
+
+.pd-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  transform-origin: var(--ox) var(--oy);
+}
+
+.pd-splash.opening {
+  animation: pd-open 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pd-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pd-splash.splash .pd-splash-inner {
+  animation: pd-rise 0.5s ease both;
+}
+
+.pd-splash-inner svg {
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgb(150 50 0 / 0.3);
+}
+
+.pd-splash-logo {
+  margin-top: 18px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pd-splash-copy {
+  margin-top: 4px;
+  font-size: 16px;
+  opacity: 0.92;
+}
+
+.pd-dots {
+  position: absolute;
+  bottom: 70px;
+  display: flex;
+  gap: 8px;
+}
+
+.pd-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pd-dot 1s ease-in-out infinite;
+}
+
+.pd-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pd-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.pd-toast {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  z-index: 7;
+  width: max-content;
+  max-width: 85%;
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: rgb(30 30 30 / 0.9);
+  font-size: 14px;
+  color: #fff;
+  text-align: center;
+  animation: fade 0.2s ease;
+}
+
+.pd-homebar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 6;
+  width: 160px;
+  height: 22px;
+  transform: translateX(-50%);
+}
+
+.pd-homebar::after {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  right: 14px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.85);
+  content: '';
+}
+
+.pd-homebar.dark::after {
+  background: #1e1e1e;
+}
+
+@keyframes pd-open {
+  from { transform: scale(0.12); opacity: 0.4; border-radius: 40px; }
+  to { transform: scale(1); opacity: 1; border-radius: 0; }
+}
+
+@keyframes pd-close {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.12); opacity: 0; }
+}
+
+@keyframes pd-rise {
+  from { transform: translateY(12px) scale(0.92); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes pd-dot {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes pd-pulse {
+  0%, 100% { box-shadow: 0 4px 10px rgb(0 0 0 / 0.15), 0 0 0 0 rgb(255 255 255 / 0.7); }
+  50% { box-shadow: 0 4px 10px rgb(0 0 0 / 0.15), 0 0 0 8px rgb(255 255 255 / 0); }
+}
+
+@keyframes pd-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+
+/* 실제 휴대폰에서 열면 휴대폰 틀 없이 화면 전체를 써요. */
+@media (max-width: 700px) {
+  .pd-stage {
+    padding: 0;
+  }
+
+  .pd-side {
+    display: none;
+  }
+
+  .pd-phone {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .pd-screen {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-screen *,
+  .pd-screen {
+    animation-duration: 0.01ms !important;
+  }
+}

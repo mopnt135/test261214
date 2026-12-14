@@ -27,7 +27,11 @@ if (typeof window !== 'undefined') {
 
 export type InstallMode = 'installed' | 'prompt' | 'ios' | 'manual'
 
+/** 휴대폰 체험 화면(#/demo) 안에서 열린 앱이면 true. 이미 설치된 앱처럼 동작해요. */
+export const isDemoFrame = typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo')
+
 function currentMode(): InstallMode {
+  if (isDemoFrame) return 'installed'
   const standalone =
     window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
   if (standalone) return 'installed'
@@ -62,7 +66,7 @@ export function useInstall() {
 
 /** 배포된 주소(https)에서만 오프라인 대비 파일(서비스 워커)을 등록해요. */
 export function registerServiceWorker() {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return
+  if (isDemoFrame || !import.meta.env.PROD || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {})
   })
