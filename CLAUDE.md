@@ -23,6 +23,7 @@ web/                   프론트엔드 (React 19, Vite, TypeScript)
   src/pages/           화면 단위 컴포넌트
   src/components/ui.tsx  공통 부품 (상품 카드, 탭바, 대화상자, 토스트)
   src/data/products.ts 샘플 상품 데이터
+  src/ai/mockAi.ts     규칙 기반 모의 AI (AI 밀키트 찾기)
   src/store.tsx        브라우저 저장소(localStorage) 기반 상태
   src/index.css        전체 스타일. 맨 위에 색상 변수
 ```
@@ -48,6 +49,7 @@ npm run lint     # 코드 검사 (oxlint)
 - 정보가 없으면 `미등록` 또는 `정보 확인 필요`로 표시해요. 안전하다고 단정하는 표현을 쓰지 않아요.
 - AI 기능은 등록된 상품 데이터 안에서만 답해요.
 - 지금 상품 데이터는 모두 샘플이에요. 화면에 샘플이라는 안내를 유지해요.
+- AI 기능은 규칙 기반 모의 AI예요. 화면의 "시연용 모의 AI" 표시를 지우지 않아요. 실제 AI로 바꿀 때도 대기, 결과, 오류 3장면과 면책 문구(P-09)를 유지해요.
 
 ### 접근성 (PRD NFR-04, NFR-07)
 - 본문 글자 16px 이상, 누르는 영역 44×44px 이상

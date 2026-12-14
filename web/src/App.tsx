@@ -9,6 +9,7 @@ import Checkout from './pages/Checkout'
 import OrderComplete from './pages/OrderComplete'
 import CookingGuide from './pages/CookingGuide'
 import CookingDone from './pages/CookingDone'
+import AiSearch from './pages/AiSearch'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -30,6 +31,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explore" element={<Explore />} />
+            <Route path="/ai" element={<AiSearch />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/checkout/:id" element={<Checkout />} />
             <Route path="/order-complete" element={<OrderComplete />} />

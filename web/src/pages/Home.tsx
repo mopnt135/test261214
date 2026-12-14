@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Clock, Search, Sparkles, Tent, User } from 'lucide-react'
+import { Bot, ChevronRight, Clock, Search, Sparkles, Tent, User } from 'lucide-react'
 import { findProduct, products } from '../data/products'
 import { useStore } from '../store'
 import { CartButton, ProductCard, SampleNotice, TabBar, Thumb } from '../components/ui'
@@ -43,6 +43,15 @@ export default function Home() {
           <Search size={20} aria-hidden="true" />
           <span>밀키트 이름이나 재료를 검색해요</span>
         </button>
+
+        <Link to="/ai" className="ai-entry">
+          <Bot size={26} aria-hidden="true" />
+          <span className="texts">
+            <strong>AI에게 말로 물어보기</strong>
+            <span>"혼자 15분 안에 만드는 한식" 처럼 적어 보세요</span>
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
+        </Link>
 
         <section className="banner-wrap" aria-label="기획전">
           <div

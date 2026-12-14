@@ -116,7 +116,7 @@ export function Toast() {
   if (!toast) return null
   return (
     <div className="toast" role="status">
-      {toast}
+      {toast.msg}
     </div>
   )
 }

@@ -41,15 +41,15 @@ interface Store extends State {
   setCooking: (c: CookingProgress | null) => void
   setLastOrder: (o: Order) => void
   finishCooking: () => void
-  toast: string | null
-  showToast: (msg: string) => void
+  toast: { msg: string; ms: number } | null
+  showToast: (msg: string, ms?: number) => void
 }
 
 const Ctx = createContext<Store | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(load)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ msg: string; ms: number } | null>(null)
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(state))
@@ -57,11 +57,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(() => setToast(null), 2200)
+    const t = setTimeout(() => setToast(null), toast.ms)
     return () => clearTimeout(t)
   }, [toast])
 
-  const showToast = useCallback((msg: string) => setToast(msg), [])
+  const showToast = useCallback((msg: string, ms = 2200) => setToast({ msg, ms }), [])
 
   const store = useMemo<Store>(
     () => ({

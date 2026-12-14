@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Search, X } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Bot, Search, X } from 'lucide-react'
 import { products, type Product } from '../data/products'
 import { CartButton, ProductCard, SampleNotice, TabBar } from '../components/ui'
 
@@ -80,6 +80,10 @@ export default function Explore() {
             </button>
           )}
         </label>
+
+        <Link to="/ai" className="ai-link">
+          <Bot size={18} aria-hidden="true" /> 원하는 조건을 말로 적어 AI에게 찾게 하기
+        </Link>
 
         <div className="chips" role="group" aria-label="조건으로 찾기">
           {chips.map((c) => (
