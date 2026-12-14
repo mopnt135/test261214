@@ -24,7 +24,7 @@
 
 | 과제 기준 | 서비스 정책서 | 명세 위치 |
 | --- | --- | --- |
-| P-01 AI 실패 | P-11 오류 및 장애 대응 | `specs/ai-search` 오류 요구사항 |
+| P-01 AI 실패 | P-11 오류 및 장애 대응 · Day 10 AI 명세서 ⑤ Fallback | `specs/ai-search` 오류 요구사항 |
 | P-02 면책 고지 | P-09 AI 기능 이용 기준 | `specs/ai-search` 면책 요구사항 |
 
 ## 공통 규칙
